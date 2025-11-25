@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>WElcome to my home page</h1>
+    {% if request.user.is_authenticated %}
+        <form action="{% url 'logoutform' %}" method='POST'>
+            {% csrf_token %}
+            <button type='submit'>Log Out</button>
+        </form>
+    {% else %}
+        <form action="{% url 'loginform' %}" method='POST'>
+            {% csrf_token %}
+            <button type='submit'>Log In</button>
+        </form>
+        <form action="{% url 'signup' %}" method='POST'>
+            {% csrf_token %}
+            <button type='submit'>Register</button>
+        </form>
+    {% endif %}
+</body>
+</html>
